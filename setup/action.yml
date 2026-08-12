@@ -46,7 +46,7 @@ runs:
           VERSION="$(curl -fsSL -H "Authorization: token ${GITHUB_TOKEN}" https://api.github.com/repos/lima-vm/lima/releases/latest | jq -r .tag_name)"
         fi
         FILE="lima-${VERSION:1}-Linux-x86_64.tar.gz"
-        curl -fOSL https://github.com/lima-vm/lima/releases/download/${VERSION}/${FILE}
+        curl -fOSL --retry 5 https://github.com/lima-vm/lima/releases/download/${VERSION}/${FILE}
         gh attestation verify --owner=lima-vm "${FILE}"
         sudo tar Cxzf /usr/local "${FILE}"
         rm -f "${FILE}"
@@ -62,7 +62,7 @@ runs:
       run: |
         set -eux -o pipefail
         FILE="lima-additional-guestagents-${VERSION:1}-Linux-x86_64.tar.gz"
-        curl -fOSL https://github.com/lima-vm/lima/releases/download/${VERSION}/${FILE}
+        curl -fOSL --retry 5 https://github.com/lima-vm/lima/releases/download/${VERSION}/${FILE}
         gh attestation verify --owner=lima-vm "${FILE}"
         sudo tar Cxzf /usr/local "${FILE}"
         rm -f "${FILE}"
